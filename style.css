@@ -1,3 +1,4 @@
+/* Базові налаштування (2000s) */
 body {
     background-color: #e0e0e0;
     color: #000000;
@@ -19,26 +20,48 @@ a {
     font-weight: bold;
 }
 
-a:visited {
-    color: #551A8B;
+a:visited { color: #551A8B; }
+a:hover { color: #FF0000; }
+
+/* Форма пошуку */
+#search-box {
+    width: 80%;
+    margin: 10px auto;
+    padding: 10px;
+    background-color: #d4d0c8; /* Колір Windows 98/2000 */
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff; /* Ефект "випуклості" */
 }
 
-a:hover {
-    color: #FF0000;
+/* Класичні кнопки */
+.retro-btn {
+    background-color: #d4d0c8;
+    color: #000;
+    font-family: Verdana, sans-serif;
+    font-size: 10pt;
+    padding: 2px 8px;
+    border: 2px outset #ffffff; /* Випукла рамка */
+    cursor: pointer;
 }
 
+.retro-btn:active {
+    border: 2px inset #ffffff; /* Втиснута рамка при кліку */
+    padding: 3px 7px 1px 9px; /* Імітація зсуву тексту */
+}
+
+/* Контейнер списку */
 #users-list {
     list-style-type: none;
     padding: 0;
     margin: 20px auto;
-    width: 80%; 
+    width: 80%;
     border: 2px solid #808080;
     background-color: #ffffff;
-    display: block;
-    overflow: hidden;
 }
 
+/* Елемент списку (з фіксом ширини box-sizing!) */
 #users-list li {
+    box-sizing: border-box; /* Фікс переповнення (ваша нижня лінія) */
     border-bottom: 1px solid #cccccc;
     padding: 10px;
     display: table;
@@ -58,4 +81,58 @@ a:hover {
 #users-list h3 {
     margin: 0 0 5px 0;
     font-size: 14pt;
+}
+
+/* Відступ для кнопок всередині списку */
+.details-btn {
+    margin-top: 10px;
+}
+
+/* --- Модальне вікно (Стиль діалогового вікна ОС) --- */
+#user-modal {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -30%);
+    width: 400px;
+    background-color: #d4d0c8;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    z-index: 100;
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.3); /* Жорстка тінь */
+}
+
+.modal-header {
+    background-color: #000080; /* Класичний синій заголовок */
+    color: #ffffff;
+    padding: 3px 5px;
+    font-family: Tahoma, sans-serif;
+    font-size: 10pt;
+}
+
+.close-btn {
+    color: #ffffff !important;
+    float: right;
+    text-decoration: none !important;
+    background-color: #d4d0c8;
+    color: black !important;
+    border: 1px outset #fff;
+    padding: 0 4px;
+    font-size: 9pt;
+}
+
+.close-btn:active {
+    border: 1px inset #fff;
+}
+
+#modal-body {
+    padding: 15px;
+    background-color: #ffffff;
+    border: 2px inset #ffffff;
+    margin: 5px;
+}
+
+/* Приховування елементів */
+.hidden {
+    display: none !important;
 }
